@@ -1,15 +1,21 @@
-/* ===== 马卡龙粉：浅色模式 ===== */
+/* ===== 1. 颜色变量（必须是纯色）===== */
 html:root {
-  --anzhiyu-theme-deep: #E06C93;   /* 消灭蓝色残留 */
-  --anzhiyu-main: #E06C93;
-  --anzhiyu-background: #FFF5F9;   /* 纸面 */
-  --anzhiyu-card-bg: #FFFBFC;      /* 卡片 */
-  --anzhiyu-secondbg: #FFF0F6;     /* 次级底色 */
-  --anzhiyu-fontcolor: #3D3339;    /* 暖灰紫，比纯黑柔和 */
-  --anzhiyu-border-radius: 12px;   /* 圆角，少女感关键 */
+  --anzhiyu-theme-deep: #F07AA6;   /* 消灭蓝色残留 */
+  --anzhiyu-main: #E06C93;         /* 按钮底，白字能站住 */
+  --anzhiyu-background: #FFEFF6;   /* 兜底色：渐变加载不出来时用它 */
+  --anzhiyu-card-bg: #FFFFFF;      /* 卡片纯白，和粉背景拉开层次 */
+  --anzhiyu-secondbg: #FFEAF2;
+  --anzhiyu-fontcolor: #4A3B42;
+  --anzhiyu-border-radius: 16px;
 }
 
-/* ===== 暗色模式：粉要压暗，否则刺眼 ===== */
+/* ===== 2. 渐变背景：画在 #web_bg 上 ===== */
+#web_bg {
+  background: linear-gradient(170deg, #FFEFF6 0%, #FFE3EF 55%, #FFD9EA 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* ===== 3. 暗色模式 ===== */
 html[data-theme="dark"] {
   --anzhiyu-theme-deep: #F0A0BA;
   --anzhiyu-main: #F0A0BA;
@@ -18,6 +24,78 @@ html[data-theme="dark"] {
   --anzhiyu-secondbg: #2A2029;
   --anzhiyu-fontcolor: #F0E6EC;
 }
+html[data-theme="dark"] #web_bg {
+  background: linear-gradient(170deg, #1C1620 0%, #241A22 60%, #2B1D26 100%) !important;
+}
+
 
 /* 选中文字 */
 ::selection { background: #FFC8DC; color: #3D3339; }
+/* 页面头部：浅粉底 */
+html:root { --anzhiyu-bar-background: #FFE4EF; }
+
+/* 标题、日期、字数改成深色 */
+#post-info .post-title,
+#post-info .post-meta,
+#post-info .post-meta a,
+#post-info .post-meta span,
+#post-info .post-meta i { color: #4A3B42 !important; }
+
+/*导航栏配套改*/
+#nav .site-name,
+#nav a,
+#nav i,
+#nav #search-button { color: #4A3B42 !important; }
+
+/*加光晕*/
+.card-widget, #recent-posts > .recent-post-item {
+  box-shadow: 0 6px 24px rgba(240, 122, 166, .13) !important;
+  border-radius: 16px !important;
+}
+
+/* ===== 头像卡片：浅粉渐变 + 深色字 ===== */
+#aside-content > .card-widget.card-info {
+  background: #FFFFFF !important;
+  border: 1px solid #FFD3E4 !important;
+  box-shadow: 0 8px 22px rgba(224, 108, 147, .15) !important;
+}
+
+/* 如果那块粉是伪元素画的，一并压掉 */
+#aside-content > .card-widget.card-info::before {
+  background: none !important;
+  background-image: none !important;
+}
+
+/* 文字从白色改成深色，否则浅底上会消失 */
+#aside-content > .card-widget.card-info .author-info__description,
+#aside-content > .card-widget.card-info .author-info__description *,
+#aside-content > .card-widget.card-info .author-info__name {
+  color: #4A3B42 !important;
+}
+
+/* 头像外圈给个白色描边，压住边界 */
+#aside-content > .card-widget.card-info .avatar-img {
+  border: 3px solid #FFFFFF !important;
+  outline: 2px solid #F7BCD4 !important;
+  outline-offset: 3px;
+  box-shadow: 0 4px 14px rgba(224, 108, 147, .22) !important;
+}
+
+/* ===== 分类按钮：马卡龙三色 ===== */
+.categoryButton.blue,
+.categoryButton.red,
+.categoryButton.green {
+  background-image: none !important;
+  box-shadow: 0 4px 14px rgba(240, 122, 166, .18) !important;
+}
+.categoryButton.blue  { background: linear-gradient(135deg, #FFD9E7, #FFC0D8) !important; }  /* 粉 */
+.categoryButton.red   { background: linear-gradient(135deg, #FFE8DC, #FFD3B8) !important; }  /* 奶油杏 */
+.categoryButton.green { background: linear-gradient(135deg, #DCF2EA, #B7E4D8) !important; }  /* 薄荷 */
+
+/* 浅底必须配深字 */
+.categoryButton .categoryButtonText { color: #6B4A57 !important; }
+
+/*删去微信公众号*/
+#card-wechat { display: none !important; }
+
+
