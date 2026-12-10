@@ -10793,7 +10793,7 @@ h1.page-title + .tag-cloud-list {
 }
 #page-header #site-info {
   position: absolute;
-  top: 50%;
+  top: 60%;
   padding: 0 10px;
   width: 100%;
 }
