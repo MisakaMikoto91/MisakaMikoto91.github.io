@@ -1,0 +1,23 @@
+/* ===== 马卡龙粉：浅色模式 ===== */
+html:root {
+  --anzhiyu-theme-deep: #E06C93;   /* 消灭蓝色残留 */
+  --anzhiyu-main: #E06C93;
+  --anzhiyu-background: #FFF5F9;   /* 纸面 */
+  --anzhiyu-card-bg: #FFFBFC;      /* 卡片 */
+  --anzhiyu-secondbg: #FFF0F6;     /* 次级底色 */
+  --anzhiyu-fontcolor: #3D3339;    /* 暖灰紫，比纯黑柔和 */
+  --anzhiyu-border-radius: 12px;   /* 圆角，少女感关键 */
+}
+
+/* ===== 暗色模式：粉要压暗，否则刺眼 ===== */
+html[data-theme="dark"] {
+  --anzhiyu-theme-deep: #F0A0BA;
+  --anzhiyu-main: #F0A0BA;
+  --anzhiyu-background: #17131A;
+  --anzhiyu-card-bg: #221A20;
+  --anzhiyu-secondbg: #2A2029;
+  --anzhiyu-fontcolor: #F0E6EC;
+}
+
+/* 选中文字 */
+::selection { background: #FFC8DC; color: #3D3339; }
