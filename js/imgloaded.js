@@ -79,21 +79,30 @@
       }
   
       const onThemeChange = () => {
-        const currentTheme = getCurrentTheme();
-        const config = ldconfig[currentTheme];
-        initProgressiveLoad(config);
-        document.addEventListener("DOMContentLoaded", function() {
-          initProgressiveLoad(config);
+      const currentTheme = getCurrentTheme();
+      const config = ldconfig[currentTheme];
+      initProgressiveLoad(config);
+      };
+
+
+        let initTheme = getCurrentTheme();
+        let initConfig = ldconfig[initTheme];
+        initProgressiveLoad(initConfig);
+
+        // 关键补丁：pjax 监听必须在这里绑定，否则切主题前不会生效
+        document.addEventListener("pjax:complete", function () {
+        const theme = getCurrentTheme();
+        onPJAXComplete(ldconfig[theme] || ldconfig.light);
+
+        // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
+        const root = document.documentElement;
+        root.classList.remove("pl-enter");
+        void root.offsetWidth;
+        root.classList.add("pl-enter");
+        setTimeout(() => root.classList.remove("pl-enter"), 1400);
         });
-      
-        document.addEventListener("pjax:complete", function() {
-          onPJAXComplete(config);
-        });
-      }
-  
-      let initTheme = getCurrentTheme();
-      let initConfig = ldconfig[initTheme];
-      initProgressiveLoad(initConfig);
+
+
   
     const observer = new MutationObserver(mutations => {
       mutations.forEach(mutation => {
