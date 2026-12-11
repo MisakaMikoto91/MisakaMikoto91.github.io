@@ -1,12 +1,15 @@
 /* ===== 1. 颜色变量（必须是纯色）===== */
 html:root {
-  --anzhiyu-theme-deep: #F07AA6;   /* 消灭蓝色残留 */
-  --anzhiyu-main: #E06C93;         /* 按钮底，白字能站住 */
-  --anzhiyu-background: #FFEFF6;   /* 兜底色：渐变加载不出来时用它 */
-  --anzhiyu-card-bg: #FFFFFF;      /* 卡片纯白，和粉背景拉开层次 */
-  --anzhiyu-secondbg: #FFEAF2;
-  --anzhiyu-fontcolor: #4A3B42;
-  --anzhiyu-border-radius: 16px;
+  --anzhiyu-theme-deep: #F2A0C0;              /* 浅樱粉：装饰、高亮 */
+  --anzhiyu-main: #EE7FA8;                    /* 主粉：按钮底 */
+  --anzhiyu-background: #FFF7FA;              /* 兜底色 */
+  --anzhiyu-card-bg: rgba(255, 250, 252, 0.82); /* 卡片半透淡粉 */
+  --anzhiyu-secondbg: #FFF0F6;                /* 次级底色 */
+  --anzhiyu-fontcolor: #4A3B42;               /* 正文：暖深棕 */
+  --text-highlight-color: #4A3B42;            /* 标题：深棕，不用纯黑 */
+  --anzhiyu-secondtext: #9A8790;              /* 次要文字 */
+  --anzhiyu-lighttext: #E06C93;               /* 链接/浅强调 */
+  --anzhiyu-border-radius: 18px;              /* 圆角更软 */
 }
 
 /* ===== 2. 整站壁纸背景 ===== */
@@ -26,10 +29,11 @@ html:root {
 html[data-theme="dark"] {
   --anzhiyu-theme-deep: #F0A0BA;
   --anzhiyu-main: #F0A0BA;
-  --anzhiyu-background: #17131A;
-  --anzhiyu-card-bg: #221A20;
+  --anzhiyu-background: #1B1418;
+  --anzhiyu-card-bg: rgba(42, 30, 36, 0.82);
   --anzhiyu-secondbg: #2A2029;
   --anzhiyu-fontcolor: #F0E6EC;
+  --anzhiyu-secondtext: #A6939D;
 }
 html[data-theme="dark"] #web_bg {
   background: linear-gradient(170deg, #1C1620 0%, #241A22 60%, #2B1D26 100%) !important;
@@ -37,7 +41,7 @@ html[data-theme="dark"] #web_bg {
 
 
 /* 选中文字 */
-::selection { background: #FFC8DC; color: #3D3339; }
+::selection { background: #FFD3E4; color: #4A3B42; }
 /* 页面头部：浅粉底 */
 html:root { --anzhiyu-bar-background: #FFE4EF; }
 
@@ -48,23 +52,53 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
 #post-info .post-meta span,
 #post-info .post-meta i { color: #4A3B42 !important; }
 
+/* 文章页大标题：柔和的暖深棕 + 白雾投影，压住背景 */
+#page-header.post-bg .post-title,
+#page-header .post-title {
+  color: #4A3B42 !important;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, .75), 0 0 30px rgba(255, 255, 255, .45);
+}
+/* 文章页日期/字数：看得清但不能抢戏 */
+#page-header.post-bg #post-meta,
+#page-header.post-bg #post-meta *,
+#page-header.post-bg #post-meta a {
+  color: #7D6470 !important;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, .7);
+}
+
 /*导航栏配套改*/
 #nav .site-name,
 #nav a,
 #nav i,
 #nav #search-button { color: #4A3B42 !important; }
+/* 导航条：半透粉 + 毛玻璃 */
+#nav {
+  background: rgba(255, 246, 250, 0.78) !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 214, 231, 0.60);
+}
 
-/*加光晕*/
-.card-widget, #recent-posts > .recent-post-item {
-  box-shadow: 0 6px 24px rgba(240, 122, 166, .13) !important;
-  border-radius: 16px !important;
+/* 卡片：半透淡粉 + 毛玻璃 + 粉边 */
+.card-widget,
+#recent-posts > .recent-post-item,
+#post,
+#page,
+#article-container,
+.post-cards .post-card {
+  background: rgba(255, 250, 252, 0.86) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border: 1px solid rgba(255, 214, 231, 0.75) !important;
+  box-shadow: 0 10px 30px rgba(224, 108, 147, 0.10) !important;
+  border-radius: 18px !important;
 }
 
 /* ===== 头像卡片：浅粉渐变 + 深色字 ===== */
 #aside-content > .card-widget.card-info {
-  background: #FFFFFF !important;
+  background: linear-gradient(160deg, rgba(255, 247, 251, .94), rgba(255, 234, 243, .90)) !important;
   border: 1px solid #FFD3E4 !important;
-  box-shadow: 0 8px 22px rgba(224, 108, 147, .15) !important;
+  box-shadow: 0 10px 26px rgba(224, 108, 147, .16) !important;
 }
 
 /* 如果那块粉是伪元素画的，一并压掉 */
@@ -156,4 +190,59 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
 #footer-bar,
 #category-bar {
   background: transparent !important;
+}
+/* 文章页头图不单独再叠一张，直接用整站壁纸 */
+#page-header.post-bg,
+#page-header.not-top-img {
+  background-image: none !important;
+}
+
+/* ===== 细节：少女感点缀 ===== */
+/* 正文行内代码：淡粉底 + 玫红字 */
+#article-container code {
+  background: #FFF0F6 !important;
+  color: #C4507A !important;
+}
+/* 引用块 */
+#article-container blockquote {
+  background: #FFF3F8 !important;
+  border-left: 4px solid #F3A7C3 !important;
+  border-radius: 0 12px 12px 0;
+}
+/* 二级标题装饰线 */
+#article-container h2::before {
+  background: linear-gradient(90deg, #F7A8C4, #FFE3EF) !important;
+  border-radius: 4px;
+}
+/* 正文链接 */
+#article-container a {
+  color: #E06C93 !important;
+}
+#article-container a:hover {
+  color: #C4507A !important;
+  text-decoration-color: #F7A8C4;
+}
+/* 页脚文字 */
+#footer-wrap {
+  color: #8A7680 !important;
+}
+/* 滚动条：粉 → 玫红渐变 */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #F7A8C4, #E06C93) !important;
+  border-radius: 8px;
+}
+
+/* ===== 暗色模式：卡片与导航 ===== */
+html[data-theme="dark"] .card-widget,
+html[data-theme="dark"] #recent-posts > .recent-post-item {
+  border-color: rgba(255, 160, 190, 0.18) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-theme="dark"] #aside-content > .card-widget.card-info {
+  background: rgba(38, 27, 33, 0.90) !important;
+  border-color: rgba(255, 160, 190, 0.20) !important;
+}
+html[data-theme="dark"] #nav {
+  background: rgba(26, 19, 24, 0.72) !important;
+  border-bottom-color: rgba(255, 160, 190, 0.15);
 }
