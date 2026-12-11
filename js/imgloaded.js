@@ -90,16 +90,36 @@
         initProgressiveLoad(initConfig);
 
         // 关键补丁：pjax 监听必须在这里绑定，否则切主题前不会生效
-        document.addEventListener("pjax:complete", function () {
-        const theme = getCurrentTheme();
-        onPJAXComplete(ldconfig[theme] || ldconfig.light);
+        // 整页模糊遮罩：盖住"文字清晰压在糊背景上"的中间态
+        const veil = document.createElement('div');
+        veil.id = 'pjax-veil';
+        document.body.appendChild(veil);
 
-        // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
-        const root = document.documentElement;
-        root.classList.remove("pl-enter");
-        void root.offsetWidth;
-        root.classList.add("pl-enter");
-        setTimeout(() => root.classList.remove("pl-enter"), 1400);
+        document.addEventListener("pjax:send", function () {
+          document.documentElement.classList.add("pjax-out");
+        });
+        document.addEventListener("pjax:error", function () {
+          document.documentElement.classList.remove("pjax-out");
+        });
+        document.addEventListener("pjax:timeout", function () {
+          document.documentElement.classList.remove("pjax-out");
+        });
+
+        document.addEventListener("pjax:complete", function () {
+          const theme = getCurrentTheme();
+          onPJAXComplete(ldconfig[theme] || ldconfig.light);
+
+          // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
+          const root = document.documentElement;
+          root.classList.remove("pl-enter");
+          void root.offsetWidth;
+          root.classList.add("pl-enter");
+          setTimeout(() => root.classList.remove("pl-enter"), 1400);
+
+          // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
+          setTimeout(function () {
+            root.classList.remove("pjax-out");
+          }, 260);
         });
 
 
