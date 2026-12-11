@@ -9,11 +9,11 @@ html:root {
   --anzhiyu-border-radius: 16px;
 }
 
-/* ===== 2. 渐变背景：画在 #web_bg 上 ===== */
+/* ===== 2. 整站壁纸背景 ===== */
 #web_bg {
-  background: linear-gradient(170deg, #FFEFF6 0%, #FFE3EF 55%, #FFD9EA 100%) !important;
-  background-attachment: fixed !important;
+  background: url(/img/home6.jpg) center center / cover no-repeat !important;
 }
+
 
 /* ===== 3. 暗色模式 ===== */
 html[data-theme="dark"] {
