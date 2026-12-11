@@ -118,13 +118,7 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
     font-size: 1.3em !important; /* 手机端，约 21px */
   }
 }
-/* 头图底部柔和过渡到你的粉背景 */
-#page-header.full_page::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 150px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255,239,246,0), #FFEFF6);
-}
+
 /* 社交图标粉色圆底 */
 #site_social_icons .social-icon {
   color: #fff !important;
@@ -148,3 +142,11 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
 }
 [data-theme="light"] #fps { background-color: rgba(255,255,255,.85); }
 [data-theme="dark"]  #fps { background-color: rgba(0,0,0,.72); }
+
+/* 让整站背景一贯到底 */
+#footer,
+#page-header,
+#footer-bar,
+#category-bar {
+  background: transparent !important;
+}
