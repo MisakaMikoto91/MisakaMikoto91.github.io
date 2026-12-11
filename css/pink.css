@@ -19,17 +19,6 @@ html:root {
   background: url(/img/home6.jpg) center top / cover no-repeat !important;
 }
 
-/* 壁纸上的粉色柔光遮罩 */
-#web_bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 239, 246, 0.45);  /* 数字越大越"白"，0.45 可自己调 */
-  pointer-events: none;
-}
-html[data-theme="dark"] #web_bg::before {
-  background: rgba(0, 0, 0, 0.55);
-}
 
 
 
