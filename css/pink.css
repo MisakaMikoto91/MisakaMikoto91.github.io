@@ -137,12 +137,14 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
 #fps {
   position: fixed;
   right: 10px;
-  bottom: 100px;        /* 抬高一点，避开右下角按钮，自己调 */
+  bottom: 20px;        /* 抬高一点，避开右下角按钮，自己调 */
   z-index: 1919810;
-  font-size: 13px;
+  font-size: 17px;
   padding: 4px 8px;
   border-radius: 16px;
   backdrop-filter: blur(6px);
+  font-family: "LXGW WenKai", "霞鹜文楷", "Microsoft YaHei", sans-serif;
+  color:#E06C93;
 }
 [data-theme="light"] #fps { background-color: rgba(255,255,255,.85); }
 [data-theme="dark"]  #fps { background-color: rgba(0,0,0,.72); }
