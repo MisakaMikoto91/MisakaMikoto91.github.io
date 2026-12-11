@@ -105,11 +105,18 @@ html:root { --anzhiyu-bar-background: #FFE4EF; }
   color: #fff !important;
   text-shadow: 0 2px 12px rgba(224,108,147,.55), 0 0 28px rgba(255,255,255,.35);
 }
+/* 首页副标题：字号在这里调（1em = 16px）*/
 #page-header #site-subtitle {
-  font-size: 1.3em;
+  font-size: 1.75em !important;   /* 桌面端，约 28px；原来 1.3em ≈ 21px */
+  letter-spacing: .02em;
   color: #fff !important;
   opacity: .95;
   text-shadow: 0 2px 10px rgba(224,108,147,.5);
+}
+@media screen and (max-width: 768px) {
+  #page-header #site-subtitle {
+    font-size: 1.3em !important; /* 手机端，约 21px */
+  }
 }
 /* 头图底部柔和过渡到你的粉背景 */
 #page-header.full_page::after {
