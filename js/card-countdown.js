@@ -2,14 +2,12 @@
  * 侧栏「倒计时 + 进度」卡（anzhiyu）
  * 用法：<script src="/js/card-countdown.js"></script>
  *
- * 节日表：lunar 里是农历节日的公历日期，一年一条，用完往前加即可；
- * fixed 是每年固定日期，会自动算下一年。
- * custom 是自定义纪念日，随便加。
+ * TARGET_NAME：固定倒计时到哪个节日；设为 '' 表示自动取最近的一个。
+ * 节日表按年补，农历节日的公历日期在 FESTIVALS 里，固定日期节日在 FIXED 里。
  */
 (function () {
   'use strict';
 
-  // 想固定倒计时到某个节日；设为 '' 表示自动取最近的一个
   var TARGET_NAME = '春节';
 
   var FESTIVALS = [
@@ -41,9 +39,9 @@
     { name: '圣诞节', m: 12, d: 25 }
   ];
 
-  // 自定义纪念日，格式同 FESTIVALS
+  // 自定义纪念日
   var CUSTOM = [
-    { name: '生日', date: '2027-10-08' }
+    // { name: '生日', date: '2027-05-20' }
   ];
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
@@ -82,7 +80,7 @@
     var dayStart = new Date(y, m, d);
     var dayEnd = new Date(y, m, d + 1);
 
-    var wd = dayStart.getDay(); // 0=周日
+    var wd = dayStart.getDay(); // 0 = 周日
     var offset = wd === 0 ? 6 : wd - 1; // 周一为一周起点
     var weekStart = new Date(y, m, d - offset);
     var weekEnd = new Date(y, m, d - offset + 7);
@@ -106,21 +104,87 @@
     ];
   }
 
-  function rowHTML(r) {
-    var txt = r.v.toFixed(2) + '%';
-    // 填充太短时，白色字会看不出来，改成深色
-    var cls = r.v >= 58 ? ' on-fill' : '';
-    return '' +
-      '<div class="cd-row">' +
-        '<span class="cd-name">' + r.name + '</span>' +
-        '<span class="cd-bar"><i class="cd-fill" style="width:' + r.v.toFixed(2) + '%"></i>' +
-          '<em class="cd-pct' + cls + '">' + txt + '</em></span>' +
+  var NAMES = ['今日', '本周', '本月', '本年'];
+
+  function build(card) {
+    var bars = NAMES.map(function (n) {
+      return '<div class="cd-row" data-name="' + n + '">' +
+               '<span class="cd-name">' + n + '</span>' +
+               '<span class="cd-bar"><i class="cd-fill"></i><em class="cd-pct"></em></span>' +
+             '</div>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="cd-body">' +
+        '<div class="cd-left">' +
+          '<div class="cd-label">距离</div>' +
+          '<div class="cd-fest">—</div>' +
+          '<div class="cd-days">—</div>' +
+          '<div class="cd-date"></div>' +
+        '</div>' +
+        '<div class="cd-divider"></div>' +
+        '<div class="cd-right">' + bars + '</div>' +
       '</div>';
   }
 
-  function render() {
+  // 百分比文字：优先放在色块右边；右边放不下就压在色块内部靠右（白字）
+  function place(pct, bar, v) {
+    if (!bar || typeof bar.getBoundingClientRect !== 'function') return;
+    var bw = bar.clientWidth;
+    if (!bw) return;
+    var tw = pct.offsetWidth || 0;
+    var target = bw * v / 100; // 用目标值算，不用动画中途的宽度
+    var sr = bw - target;      // 色块右边剩余的空白
+
+    pct.style.right = 'auto';
+
+    if (sr >= tw + 8) {
+      pct.style.left = Math.round(Math.min(target + 8, bw - tw - 4)) + 'px';
+      pct.classList.remove('on-fill');
+    } else if (target >= tw + 8) {
+      pct.style.left = Math.round(target - tw - 8) + 'px';
+      pct.classList.add('on-fill');
+    } else {
+      pct.style.left = Math.round(target + 8) + 'px';
+      pct.classList.remove('on-fill');
+    }
+  }
+
+  function update(card, now) {
+    var fest = nextFestival(now);
+
+    var festEl = card.querySelector('.cd-fest');
+    var daysEl = card.querySelector('.cd-days');
+    var dateEl = card.querySelector('.cd-date');
+
+    if (fest) {
+      var days = Math.round((startOfDay(fest.date) - startOfDay(now)) / 86400000);
+      festEl.textContent = fest.name;
+      daysEl.textContent = days === 0 ? '今天' : String(days);
+      dateEl.textContent = ymd(fest.date);
+    } else {
+      festEl.textContent = '—';
+      daysEl.textContent = '—';
+      dateEl.textContent = '';
+    }
+
+    var data = percent(now);
+    data.forEach(function (r) {
+      var row = card.querySelector('.cd-row[data-name="' + r.name + '"]');
+      if (!row) return;
+      var fill = row.querySelector('.cd-fill');
+      var pct = row.querySelector('.cd-pct');
+      var bar = row.querySelector('.cd-bar');
+
+      fill.style.width = r.v.toFixed(2) + '%';
+      pct.textContent = r.v.toFixed(2) + '%';
+      place(pct, bar, r.v);
+    });
+  }
+
+  function ensureCard() {
     var aside = document.getElementById('aside-content');
-    if (!aside) return;
+    if (!aside) return null;
 
     var card = document.getElementById('card-countdown');
     if (!card) {
@@ -131,56 +195,27 @@
       if (sticky) aside.insertBefore(card, sticky);
       else aside.appendChild(card);
     }
-
-    var now = new Date();
-    var fest = nextFestival(now);
-    var left;
-
-    if (fest) {
-      var days = Math.round((startOfDay(fest.date) - startOfDay(now)) / 86400000);
-      left = '' +
-        '<div class="cd-left">' +
-          '<div class="cd-label">距离</div>' +
-          '<div class="cd-fest">' + fest.name + '</div>' +
-          '<div class="cd-days">' + (days === 0 ? '今天' : days) + '</div>' +
-          '<div class="cd-date">' + ymd(fest.date) + '</div>' +
-        '</div>';
-    } else {
-      left = '<div class="cd-left"><div class="cd-label">暂无</div><div class="cd-fest">节日</div></div>';
-    }
-
-    var bars = percent(now).map(rowHTML).join('');
-
-    card.innerHTML =
-      '<div class="item-headline">' +
-        '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-          '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>' +
-        '</svg>' +
-        '<span>倒计时</span>' +
-      '</div>' +
-      '<div class="cd-body">' + left +
-        '<div class="cd-divider"></div>' +
-        '<div class="cd-right">' + bars + '</div>' +
-      '</div>';
+    if (!card.querySelector('.cd-row')) build(card);
+    return card;
   }
 
   var timer = null;
   function tick() {
-    if (document.getElementById('card-countdown')) render();
+    var card = ensureCard();
+    if (!card) return;
+    update(card, new Date());
   }
 
   function start() {
-    render();
     if (timer) clearInterval(timer);
+    tick();
     timer = setInterval(tick, 1000);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 60); });
   } else {
     start();
   }
-  document.addEventListener('pjax:complete', function () {
-    setTimeout(start, 60);
-  });
+  document.addEventListener('pjax:complete', function () { setTimeout(start, 80); });
 })();

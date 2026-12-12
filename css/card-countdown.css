@@ -1,56 +1,40 @@
 /* ===== 侧栏「倒计时 + 进度」卡 ===== */
 #card-countdown {
-  padding: 1rem;
-}
-
-#card-countdown .item-headline {
-  padding-bottom: 0;
-  margin-left: 8px;
-  font-size: 1em;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-}
-#card-countdown .item-headline svg {
-  flex: 0 0 auto;
-  color: var(--anzhiyu-main);
-}
-#card-countdown .item-headline span {
-  margin-left: 6px;
+  padding: .9rem 1rem 1rem;
 }
 
 #card-countdown .cd-body {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: .85rem;
+  gap: 12px;
 }
 
 /* 左：倒计时 */
 #card-countdown .cd-left {
-  flex: 0 0 84px;
+  flex: 0 0 92px;
   text-align: center;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 #card-countdown .cd-label {
-  font-size: .75rem;
+  font-size: .85rem;
   color: var(--anzhiyu-secondtext);
 }
 #card-countdown .cd-fest {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.45rem;
+  font-weight: 800;
   color: var(--anzhiyu-fontcolor);
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  margin: 2px 0;
 }
 #card-countdown .cd-days {
-  font-size: 2rem;
+  font-size: 2.6rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--anzhiyu-main);
   font-variant-numeric: tabular-nums;
 }
 #card-countdown .cd-date {
-  font-size: .7rem;
+  font-size: .82rem;
   color: var(--anzhiyu-secondtext);
   letter-spacing: .3px;
 }
@@ -59,9 +43,9 @@
 #card-countdown .cd-divider {
   flex: 0 0 1px;
   align-self: stretch;
-  min-height: 84px;
+  min-height: 96px;
   border-radius: 1px;
-  background: linear-gradient(180deg, transparent, var(--anzhiyu-secondbg) 20%, var(--anzhiyu-secondbg) 80%, transparent);
+  background: linear-gradient(180deg, transparent, var(--anzhiyu-secondbg) 18%, var(--anzhiyu-secondbg) 82%, transparent);
 }
 
 /* 右：四条进度 */
@@ -72,12 +56,12 @@
 #card-countdown .cd-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin: 5px 0;
+  gap: 7px;
+  margin: 7px 0;
 }
 #card-countdown .cd-name {
-  flex: 0 0 26px;
-  font-size: .72rem;
+  flex: 0 0 32px;
+  font-size: .82rem;
   color: var(--anzhiyu-secondtext);
   white-space: nowrap;
 }
@@ -85,7 +69,7 @@
 #card-countdown .cd-bar {
   position: relative;
   flex: 1 1 auto;
-  height: 20px;
+  height: 24px;
   border-radius: 999px;
   background: var(--anzhiyu-secondbg);
   overflow: hidden;
@@ -95,38 +79,41 @@
   left: 0;
   top: 0;
   bottom: 0;
+  width: 0;
   border-radius: 999px;
   /* 想还原图里的蓝色，把这行换成 linear-gradient(90deg,#A8CCEE,#7FB3E0) */
-  background: linear-gradient(90deg, #F7B9D2, #EE7FA8);
+  background: linear-gradient(90deg, #F29BBF, #E4608F);
   transition: width .8s cubic-bezier(.25, .8, .25, 1);
 }
 #card-countdown .cd-pct {
   position: absolute;
-  right: 7px;
   top: 0;
-  line-height: 20px;
-  font-size: .65rem;
+  line-height: 24px;
+  font-size: .8rem;
   font-style: normal;
   font-weight: 700;
   letter-spacing: .2px;
   color: var(--anzhiyu-fontcolor);
   font-variant-numeric: tabular-nums;
-  transition: color .4s;
+  white-space: nowrap;
+  transition: color .3s, left .4s;
 }
 #card-countdown .cd-pct.on-fill {
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .2);
 }
 
 html[data-theme="dark"] #card-countdown .cd-bar {
   background: rgba(255, 255, 255, .08);
 }
 
-/* 侧栏很窄时改成上下堆叠 */
 @media (max-width: 1200px) {
   #card-countdown .cd-body { gap: 8px; }
-  #card-countdown .cd-left { flex-basis: 74px; }
-  #card-countdown .cd-days { font-size: 1.7rem; }
+  #card-countdown .cd-left { flex-basis: 80px; }
+  #card-countdown .cd-fest { font-size: 1.25rem; }
+  #card-countdown .cd-days { font-size: 2.2rem; }
+  #card-countdown .cd-name { flex-basis: 28px; font-size: .76rem; }
+  #card-countdown .cd-pct { font-size: .74rem; }
 }
 
 @media (max-width: 768px) {

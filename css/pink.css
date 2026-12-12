@@ -391,21 +391,26 @@ html[data-theme="dark"] #home-social-bar .hsb-item {
 
 /* 页脚：© 右边的小字副标题 */
 #footer-type-tips {
-margin-left:.75rem;
-font-size:1rem; 
-opacity:1; 
-max-width:60vw
+  margin-left: .75rem;
+  font-size: 1rem;
+  opacity: 1;
+  max-width: 60vw;
 }
+
 /* 页脚：© 下方的实时陪伴时长 */
 #thanks-time {
-flex:0 0 100%; 
-width:100%; 
-margin-top:.4rem; 
-font-size:1rem; 
-opacity:.85; 
-letter-spacing:.5px 
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: .35rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  opacity: .9;
+  line-height: 1.5;
+}
 
 @media (max-width: 768px) {
   #footer-type-tips { display: none; }
+  #thanks-time { font-size: 1rem; }
 }
 
