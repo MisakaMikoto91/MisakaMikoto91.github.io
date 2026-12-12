@@ -47,7 +47,7 @@
           setTimeout(() => box.classList.add('loaded'), 200);
         }
       }
-
+    }
   
     const executeLoad = (config, target) => {
       console.log('执行渐进背景替换');
