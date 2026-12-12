@@ -127,29 +127,6 @@
       '</div>';
   }
 
-  // 百分比文字：优先放在色块右边；右边放不下就压在色块内部靠右（白字）
-  function place(pct, bar, v) {
-    if (!bar || typeof bar.getBoundingClientRect !== 'function') return;
-    var bw = bar.clientWidth;
-    if (!bw) return;
-    var tw = pct.offsetWidth || 0;
-    var target = bw * v / 100; // 用目标值算，不用动画中途的宽度
-    var sr = bw - target;      // 色块右边剩余的空白
-
-    pct.style.right = 'auto';
-
-    if (sr >= tw + 8) {
-      pct.style.left = Math.round(Math.min(target + 8, bw - tw - 4)) + 'px';
-      pct.classList.remove('on-fill');
-    } else if (target >= tw + 8) {
-      pct.style.left = Math.round(target - tw - 8) + 'px';
-      pct.classList.add('on-fill');
-    } else {
-      pct.style.left = Math.round(target + 8) + 'px';
-      pct.classList.remove('on-fill');
-    }
-  }
-
   function update(card, now) {
     var fest = nextFestival(now);
 
@@ -174,11 +151,9 @@
       if (!row) return;
       var fill = row.querySelector('.cd-fill');
       var pct = row.querySelector('.cd-pct');
-      var bar = row.querySelector('.cd-bar');
 
       fill.style.width = r.v.toFixed(2) + '%';
       pct.textContent = r.v.toFixed(2) + '%';
-      place(pct, bar, r.v);
     });
   }
 
