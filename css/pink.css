@@ -315,18 +315,20 @@ html:has(#page-header.full_page) #web_bg {
   opacity: 0 !important;
 }
 
-/* ===== 切页整页模糊过渡：盖住"文字清晰压在糊背景"的中间态 ===== */
+/* 切页遮罩：不再模糊整页，文字保持清晰；只留淡出收尾 */
 #pjax-veil {
   position: fixed;
   inset: 0;
   z-index: 99999;
   pointer-events: none;
   opacity: 0;
-  background: rgba(255, 247, 250, .55);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
-  transition: opacity .5s ease, -webkit-backdrop-filter .5s ease, backdrop-filter .5s ease;
+  background: transparent;
+  transition: opacity .3s ease;
 }
+html.pjax-out #pjax-veil {
+  opacity: 0;
+}
+
 
 html.pjax-out #pjax-veil {
   opacity: 1;
