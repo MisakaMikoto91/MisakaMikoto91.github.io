@@ -388,3 +388,26 @@ html[data-theme="dark"] #home-social-bar .hsb-item {
 #footer-bar .footer-bar-right a[href*="hexo-theme-anzhiyu"] {
   display: none !important;
 }
+
+/* 页脚：© 右边的小字副标题 */
+#footer-type-tips {
+  margin-left: .75rem;
+  font-size: .8125rem;
+  line-height: 1.4;
+  opacity: .7;
+  color: var(--anzhiyu-secondtext);
+  max-width: 55vw;
+}
+/* 页脚：© 下方的实时陪伴时长 */
+#thanks-time {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: .4rem;
+  font-size: .8125rem;
+  opacity: .65;
+  letter-spacing: .5px;
+}
+@media (max-width: 768px) {
+  #footer-type-tips { display: none; }
+}
+

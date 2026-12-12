@@ -117,11 +117,73 @@
         veil.id = 'pjax-veil';
         document.body.appendChild(veil);
 
-        // 记录每个页面离开时的滚动位置，返回该页时原样恢复
-        const pageScroll = {};
+                // ===== 滚动位置记忆：pjax、浏览器前进/后退、刷新都生效 =====
+        const SCROLL_KEY = 'anzhiyu_scroll_mem';
+        let scrollMem = {};
+        try { scrollMem = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || '{}') || {}; } catch (e) { scrollMem = {}; }
+        const saveScrollMem = () => { try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify(scrollMem)); } catch (e) {} };
+
+        let lastPath = location.pathname;              // 上一次真正停留的页面
+        let ticking = false;
+
+        // 持续跟踪滚动位置（比在 pjax:send 里现读可靠）
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            ticking = false;
+            // 关键：后退/前进时 location 已变，绝不能写入，否则覆盖旧值
+            if (location.pathname === lastPath) {
+              scrollMem[lastPath] = window.scrollY || document.documentElement.scrollTop || 0;
+              saveScrollMem();
+            }
+          });
+        }, { passive: true });
+
+        window.addEventListener('beforeunload', function () {
+          if (location.pathname === lastPath) {
+            scrollMem[lastPath] = window.scrollY || document.documentElement.scrollTop || 0;
+            saveScrollMem();
+          }
+        });
+
+        // 恢复：懒加载/图片会把页面撑高，所以重试到真正到位为止
+        let restoreTimer = null;
+        let userMoved = false;
+        function markUserMoved() { userMoved = true; }
+        function clearRestoreWatchers() {
+          window.removeEventListener('wheel', markUserMoved);
+          window.removeEventListener('touchmove', markUserMoved);
+          window.removeEventListener('keydown', markUserMoved);
+        }
+        function restoreScroll() {
+          if (location.hash) return;
+          const targetY = scrollMem[location.pathname] || 0;
+          if (!targetY) return;
+          if (restoreTimer) { clearInterval(restoreTimer); restoreTimer = null; }
+          clearRestoreWatchers();
+          userMoved = false;
+          window.addEventListener('wheel', markUserMoved, { passive: true });
+          window.addEventListener('touchmove', markUserMoved, { passive: true });
+          window.addEventListener('keydown', markUserMoved);
+          const startedAt = Date.now();
+          window.scrollTo(0, targetY);
+          restoreTimer = setInterval(function () {
+            if (userMoved || Date.now() - startedAt > 1500 ||
+                Math.abs((window.scrollY || 0) - targetY) < 2) {
+              clearInterval(restoreTimer); restoreTimer = null; clearRestoreWatchers();
+              return;
+            }
+            window.scrollTo(0, targetY);
+          }, 60);
+        }
 
         document.addEventListener("pjax:send", function () {
-          pageScroll[location.pathname] = window.scrollY || document.documentElement.scrollTop;
+          // 只有“同一页面内的点击跳转”才记录；后退/前进不记录
+          if (location.pathname === lastPath) {
+            scrollMem[lastPath] = window.scrollY || document.documentElement.scrollTop || 0;
+            saveScrollMem();
+          }
           document.documentElement.classList.add("pjax-out");
         });
         document.addEventListener("pjax:error", function () {
@@ -133,9 +195,29 @@
 
         document.addEventListener("pjax:complete", function () {
           const theme = getCurrentTheme();
-          // 回首页要播背景模糊动画：先摘掉静态标记，再重建 pl-container
           document.documentElement.classList.remove("pl-static");
           onPJAXComplete(ldconfig[theme] || ldconfig.light);
+
+          const root = document.documentElement;
+          root.classList.remove("pl-enter");
+          void root.offsetWidth;
+          root.classList.add("pl-enter");
+          setTimeout(() => root.classList.remove("pl-enter"), 1400);
+
+          setTimeout(function () { root.classList.remove("pjax-out"); }, 400);
+
+          lastPath = location.pathname;   // 新页面正式开始
+          restoreScroll();
+        });
+
+        // 硬刷新 / 从别的站进来时（含浏览器整页后退），也恢复一次
+        let navType = '';
+        try { navType = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (e) {}
+        if (navType === 'reload' || navType === 'back_forward') {
+          restoreScroll();
+          window.addEventListener('load', restoreScroll);
+        }
+        
 
           // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
           const root = document.documentElement;
