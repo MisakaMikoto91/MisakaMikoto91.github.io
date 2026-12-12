@@ -94,6 +94,8 @@
         let initConfig = ldconfig[initTheme];
         // 首屏 / 刷新：背景静态直出，不播模糊动画
         document.documentElement.classList.add('pl-static');
+        // 滚动位置完全由本站接管，避免浏览器自动恢复导致的各种跳位
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         initProgressiveLoad(initConfig);
 
                 // 遮罩撤场的那一刻才开播背景动画
@@ -115,7 +117,11 @@
         veil.id = 'pjax-veil';
         document.body.appendChild(veil);
 
+        // 记录每个页面离开时的滚动位置，返回该页时原样恢复
+        const pageScroll = {};
+
         document.addEventListener("pjax:send", function () {
+          pageScroll[location.pathname] = window.scrollY || document.documentElement.scrollTop;
           document.documentElement.classList.add("pjax-out");
         });
         document.addEventListener("pjax:error", function () {
@@ -141,7 +147,19 @@
           // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
           setTimeout(function () {
             root.classList.remove("pjax-out");
-          }, 450);
+          }, 400);
+
+          // 回到该页上次离开时的位置（锚点链接除外）
+          if (!location.hash) {
+            const targetY = pageScroll[location.pathname] || 0;
+            const restoreScroll = function () {
+              window.scrollTo(0, targetY);
+            };
+            restoreScroll();
+            requestAnimationFrame(restoreScroll);
+            setTimeout(restoreScroll, 120);
+            setTimeout(restoreScroll, 450);
+          }
         });
 
 

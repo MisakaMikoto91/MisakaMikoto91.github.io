@@ -383,3 +383,8 @@ html[data-theme="dark"] #home-social-bar .hsb-item {
   background: rgba(58, 42, 50, .75);
   border-color: rgba(255, 160, 190, .22);
 }
+
+/* 移除页脚右下角 "主题" 链接 */
+#footer-bar .footer-bar-right a[href*="hexo-theme-anzhiyu"] {
+  display: none !important;
+}
