@@ -327,12 +327,12 @@ html:has(#page-header.full_page) #web_bg {
   backdrop-filter: blur(0px);
   transition: opacity .5s ease, -webkit-backdrop-filter .5s ease, backdrop-filter .5s ease;
 }
+
 html.pjax-out #pjax-veil {
   opacity: 1;
-  transition: opacity .2s ease, -webkit-backdrop-filter .2s ease, backdrop-filter .2s ease;
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  transition: opacity .2s ease;
 }
+
 
 /* 作者卡：副标题 & 社交图标在浅粉底上看不见 */
 #aside-content > .card-widget.card-info .author-info__desc {
