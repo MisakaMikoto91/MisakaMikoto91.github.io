@@ -278,6 +278,17 @@ html:not(.pl-start) .pl-container {
 .pl-visible { opacity: 1; }
 .pl-blur { filter: blur(50px); }
 
+/* 首次进入 / 刷新：背景静态直出，不播模糊动画 */
+html.pl-static .pl-container {
+  animation: none !important;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+html.pl-static .pl-img {
+  transition: none !important;
+}
+
 @keyframes blur-to-clear {
   0%   { filter: blur(50px); opacity: 1; }
   100% { filter: blur(0);    opacity: 1; }
@@ -308,31 +319,9 @@ html:has(#page-header.full_page) #web_bg {
 }
 
 
-#loading-box .loading-bg {
-  transition: opacity .45s ease !important;
-}
-#loading-box.loaded .loading-bg {
-  opacity: 0 !important;
-}
-
-/* 切页遮罩：不再模糊整页，文字保持清晰；只留淡出收尾 */
+/* 切页遮罩：完全不渲染，保证文字任何时候都不模糊 */
 #pjax-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  pointer-events: none;
-  opacity: 0;
-  background: transparent;
-  transition: opacity .3s ease;
-}
-html.pjax-out #pjax-veil {
-  opacity: 0;
-}
-
-
-html.pjax-out #pjax-veil {
-  opacity: 1;
-  transition: opacity .2s ease;
+  display: none !important;
 }
 
 

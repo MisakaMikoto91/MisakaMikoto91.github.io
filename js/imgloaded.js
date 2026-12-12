@@ -92,6 +92,8 @@
 
         let initTheme = getCurrentTheme();
         let initConfig = ldconfig[initTheme];
+        // 首屏 / 刷新：背景静态直出，不播模糊动画
+        document.documentElement.classList.add('pl-static');
         initProgressiveLoad(initConfig);
 
                 // 遮罩撤场的那一刻才开播背景动画
@@ -125,6 +127,8 @@
 
         document.addEventListener("pjax:complete", function () {
           const theme = getCurrentTheme();
+          // 回首页要播背景模糊动画：先摘掉静态标记，再重建 pl-container
+          document.documentElement.classList.remove("pl-static");
           onPJAXComplete(ldconfig[theme] || ldconfig.light);
 
           // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
@@ -137,7 +141,7 @@
           // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
           setTimeout(function () {
             root.classList.remove("pjax-out");
-          }, 800);
+          }, 600);
         });
 
 
