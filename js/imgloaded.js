@@ -141,7 +141,7 @@
           // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
           setTimeout(function () {
             root.classList.remove("pjax-out");
-          }, 600);
+          }, 450);
         });
 
 
