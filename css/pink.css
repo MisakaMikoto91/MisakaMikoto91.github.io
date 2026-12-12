@@ -255,9 +255,15 @@ html[data-theme="dark"] #nav {
   position: fixed;
   overflow: hidden;
   will-change: transform;
-  animation: blur-to-clear 1s cubic-bezier(.62,.21,.25,1) 0s 1 normal backwards running,
-             scale 1s cubic-bezier(.62,.21,.25,1) 0s 1 both;
+  animation: blur-to-clear 2s cubic-bezier(.62, .21, .25, 1) 0s 1 normal backwards,
+             scale 1.5s cubic-bezier(.62, .21, .25, 1) 0s 1 normal both;
 }
+
+/* 遮罩还在时先按住动画，撤场瞬间才开播（否则动画被遮罩吃掉） */
+html:not(.pl-start) .pl-container {
+  animation-play-state: paused;
+}
+
 
 .pl-img {
   width: 100%;

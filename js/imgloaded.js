@@ -41,8 +41,13 @@
       _onSmallLoaded() {
         this.smallStage.classList.add('pl-visible');
         this.smallStage.style.backgroundImage = `url('${this.smallSrc}')`;
+        // 背景一就绪就撤遮罩，不等 window.load
+        const box = document.getElementById('loading-box');
+        if (box && !box.classList.contains('loaded')) {
+          setTimeout(() => box.classList.add('loaded'), 200);
+        }
       }
-    }
+
   
     const executeLoad = (config, target) => {
       console.log('执行渐进背景替换');
@@ -89,6 +94,19 @@
         let initConfig = ldconfig[initTheme];
         initProgressiveLoad(initConfig);
 
+                // 遮罩撤场的那一刻才开播背景动画
+        const startPl = () => document.documentElement.classList.add('pl-start');
+        const lbox = document.getElementById('loading-box');
+        if (!lbox || lbox.classList.contains('loaded')) {
+          startPl();
+        } else {
+          new MutationObserver((m, o) => {
+            if (lbox.classList.contains('loaded')) { o.disconnect(); startPl(); }
+          }).observe(lbox, { attributes: true, attributeFilter: ['class'] });
+        }
+        setTimeout(startPl, 3000); // 兜底：万一遮罩卡住也不会永远糊着
+
+
         // 关键补丁：pjax 监听必须在这里绑定，否则切主题前不会生效
         // 整页模糊遮罩：盖住"文字清晰压在糊背景上"的中间态
         const veil = document.createElement('div');
@@ -119,7 +137,7 @@
           // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
           setTimeout(function () {
             root.classList.remove("pjax-out");
-          }, 400);
+          }, 800);
         });
 
 
