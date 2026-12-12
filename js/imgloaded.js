@@ -219,31 +219,6 @@
         }
         
 
-          // 内容进场：先摘掉 class 并强制重排，才能每次都重播动画
-          const root = document.documentElement;
-          root.classList.remove("pl-enter");
-          void root.offsetWidth;
-          root.classList.add("pl-enter");
-          setTimeout(() => root.classList.remove("pl-enter"), 1400);
-
-          // 遮罩必须停留够久才看得见（pjax 本地可能只隔 20ms 就 complete）
-          setTimeout(function () {
-            root.classList.remove("pjax-out");
-          }, 400);
-
-          // 回到该页上次离开时的位置（锚点链接除外）
-          if (!location.hash) {
-            const targetY = pageScroll[location.pathname] || 0;
-            const restoreScroll = function () {
-              window.scrollTo(0, targetY);
-            };
-            restoreScroll();
-            requestAnimationFrame(restoreScroll);
-            setTimeout(restoreScroll, 120);
-            setTimeout(restoreScroll, 450);
-          }
-        });
-
 
   
     const observer = new MutationObserver(mutations => {
