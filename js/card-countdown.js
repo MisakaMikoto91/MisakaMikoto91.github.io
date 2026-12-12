@@ -127,6 +127,37 @@
       '</div>';
   }
 
+  // 百分比文字：优先放填充块右边的浅底上（深字），放不下就压进填充块靠右（白字），
+  // 最后再夹到进度条范围内，保证不会溢出被裁掉
+  function place(pct, bar, v) {
+    if (!bar) return;
+    var bw = bar.clientWidth;
+    if (!bw) return;
+    var tw = pct.offsetWidth || 0;
+    var target = bw * v / 100;
+    var room = bw - target;
+    var left, onFill;
+
+    if (room >= tw + 10) {
+      left = target + 8;
+      onFill = false;
+    } else if (target >= tw + 10) {
+      left = target - tw - 8;
+      onFill = true;
+    } else {
+      left = target + 8;
+      onFill = false;
+    }
+
+    var maxLeft = bw - tw - 3;
+    if (left > maxLeft) left = maxLeft;
+    if (left < 3) left = 3;
+
+    pct.style.left = Math.round(left) + 'px';
+    if (onFill) pct.classList.add('on-fill');
+    else pct.classList.remove('on-fill');
+  }
+
   function update(card, now) {
     var fest = nextFestival(now);
 
@@ -151,9 +182,11 @@
       if (!row) return;
       var fill = row.querySelector('.cd-fill');
       var pct = row.querySelector('.cd-pct');
+      var bar = row.querySelector('.cd-bar');
 
       fill.style.width = r.v.toFixed(2) + '%';
       pct.textContent = r.v.toFixed(2) + '%';
+      place(pct, bar, r.v);
     });
   }
 
